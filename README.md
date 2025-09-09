@@ -1,9 +1,43 @@
-# RBAC Blog Platform - Backend API
+# Hard Blogging Website
 
-A secure Node.js/Express.js backend API for a Role-Based Access Control blog platform with JWT authentication, email verification, and Google OAuth integration.
+A full-stack RBAC (Role-Based Access Control) blog platform with a modern React.js frontend and secure Node.js/Express.js backend API. Features JWT authentication, email verification, Google OAuth integration, and a clean Medium-inspired design.
+
+## 🌟 Overview
+
+This project consists of two main components:
+- **Frontend**: Modern React.js application with TypeScript and Tailwind CSS
+- **Backend**: RESTful API built with Node.js, Express.js, and MongoDB
 
 ## 🚀 Features
 
+### Frontend Features
+- **User Interface**
+  - Clean, minimal design inspired by Medium
+  - Fully responsive design for all devices
+  - Dark/light theme support
+  - Smooth animations and micro-interactions
+
+- **Authentication & User Management**
+  - Email/password registration and login
+  - Google OAuth integration
+  - Email verification workflow
+  - Password reset functionality
+  - Role-based UI rendering
+
+- **Blog Features**
+  - Clean article reading experience
+  - Article search and filtering
+  - Like/unlike functionality
+  - Comment system with real-time updates
+  - User profiles and reading lists
+
+- **Admin Dashboard**
+  - Complete blog post management (CRUD)
+  - User management and role assignment
+  - Platform analytics and statistics
+  - Content moderation tools
+
+### Backend Features
 - **Authentication & Authorization**
   - JWT-based authentication
   - Role-based access control (Admin/User)
@@ -32,6 +66,20 @@ A secure Node.js/Express.js backend API for a Role-Based Access Control blog pla
 
 ## 🛠 Tech Stack
 
+### Frontend
+- **Framework**: React 18 with TypeScript
+- **Routing**: React Router DOM v6
+- **State Management**: Redux Toolkit + RTK Query
+- **Styling**: Tailwind CSS
+- **UI Components**: Headless UI + Heroicons
+- **Form Handling**: React Hook Form + Yup validation
+- **HTTP Client**: Axios
+- **Rich Text Editor**: React Quill
+- **Authentication**: JWT with automatic refresh
+- **Build Tool**: Vite
+- **Testing**: Vitest + React Testing Library
+
+### Backend
 - **Runtime**: Node.js (v18+)
 - **Framework**: Express.js
 - **Database**: MongoDB with Mongoose ODM
@@ -50,25 +98,31 @@ Before running this application, make sure you have:
 - Gmail account for email services
 - Google Cloud Console project for OAuth
 - Cloudinary account for image storage
+- npm or yarn package manager
 
 ## 🔧 Installation & Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd rbac-blog-backend
+git clone https://github.com/yourusername/Hard-Blogging-Website.git
+cd Hard-Blogging-Website
 ```
 
-### 2. Install Dependencies
+### 2. Backend Setup
 
+#### Navigate to Backend Directory
+```bash
+cd Hard_Backend_master/Hard-Backend-master
+```
+
+#### Install Dependencies
 ```bash
 npm install
 ```
 
-### 3. Environment Configuration
-
-Create a `.env` file in the root directory:
+#### Environment Configuration
+Create a `.env` file in the backend directory:
 
 ```env
 # Server Configuration
@@ -110,6 +164,26 @@ ADMIN_EMAIL=admin@yourblog.com
 ADMIN_PASSWORD=SecureAdminPassword123!
 ```
 
+### 3. Frontend Setup
+
+#### Navigate to Frontend Directory
+```bash
+cd ../../Hard_frontend_master/Hard-frontend-master
+```
+
+#### Install Dependencies
+```bash
+npm install
+```
+
+#### Environment Configuration
+Create a `.env` file in the frontend directory:
+
+```env
+# API Configuration
+VITE_API_URL=http://localhost:5000/api
+```
+
 ### 4. Database Setup
 
 #### Local MongoDB:
@@ -124,7 +198,7 @@ docker run -d -p 27017:27017 --name mongodb mongo:latest
 #### MongoDB Atlas:
 1. Create a cluster at [MongoDB Atlas](https://cloud.mongodb.com)
 2. Get your connection string
-3. Replace the MONGODB_URI in your .env file
+3. Replace the MONGODB_URI in your backend .env file
 
 ### 5. Google OAuth Setup
 
@@ -133,8 +207,8 @@ docker run -d -p 27017:27017 --name mongodb mongo:latest
 3. Enable Google+ API
 4. Create OAuth 2.0 credentials
 5. Add authorized redirect URIs:
-   - `http://localhost:5000/api/auth/google/callback` (development)
-   - `https://yourdomain.com/api/auth/google/callback` (production)
+   - `http://localhost:5000/api/auth/google/callback` (backend)
+   - `http://localhost:3000` (frontend)
 
 ### 6. Gmail App Password Setup
 
@@ -144,64 +218,96 @@ docker run -d -p 27017:27017 --name mongodb mongo:latest
 4. Generate app password for "Mail"
 5. Use this password in EMAIL_PASS environment variable
 
-
 ## 🚀 Running the Application
 
-### Development Mode
-```bash
-npm run dev
-```
+### Start Backend Server
 
-### Production Mode
 ```bash
+cd Hard_Backend_master/Hard-Backend-master
+
+# Development mode
+npm run dev
+
+# Production mode
 npm start
 ```
 
+The backend API will be available at `http://localhost:5000`
+
+### Start Frontend Application
+
+```bash
+cd Hard_frontend_master/Hard-frontend-master
+
+# Development mode
+npm run dev
+
+# Production build
+npm run build
+npm run preview
+```
+
+The frontend application will be available at `http://localhost:3000`
 
 ## 📁 Project Structure
 
 ```
-backend/
-├── src/
-│   ├── controllers/          # Route controllers
-│   │   ├── authController.js
-│   │   ├── postController.js
-│   │   ├── userController.js
-│   │   ├── adminController.js
-│   │   └── commentController.js
-│   ├── middleware/           # Custom middleware
-│   │   ├── auth.js          # JWT authentication
-│   │   ├── authorize.js     # Role-based authorization
-│   │   ├── validation.js    # Input validation
-│   │   └── upload.js        # File upload handling
-│   ├── models/              # Database models
-│   │   ├── User.js
-│   │   ├── Post.js
-│   │   └── Comment.js
-│   ├── routes/              # API routes
-│   │   ├── auth.js
-│   │   ├── posts.js
-│   │   ├── users.js
-│   │   ├── admin.js
-│   │   ├── comments.js
-│   │   └── upload.js
-│   ├── utils/               # Utility functions
-│   │   ├── email.js         # Email sending utilities
-│   │   ├── cloudinary.js    # Image upload utilities
-│   │   ├── generateToken.js # JWT token generation
-│   │   └── seedAdmin.js     # Admin user seeding
-│   ├── config/              # Configuration files
-│   │   ├── database.js      # MongoDB connection
-│   │   ├── passport.js      # Passport strategies
-│   │   └── cloudinary.js    # Cloudinary configuration
-│   └── app.js              # Express app configuration
-├── uploads/                 # Local file uploads (if not using Cloudinary)
-├── tests/                   # Test files
-├── .env.example            # Environment variables example
+Hard-Blogging-Website/
+├── Hard_Backend_master/
+│   └── Hard-Backend-master/
+│       ├── controllers/          # Route controllers
+│       │   ├── authController.js
+│       │   ├── postController.js
+│       │   ├── adminController.js
+│       │   └── commentController.js
+│       ├── middleware/           # Custom middleware
+│       │   ├── auth.js          # JWT authentication
+│       │   ├── authorize.js     # Role-based authorization
+│       │   └── errorHandler.js  # Error handling
+│       ├── models/              # Database models
+│       │   ├── User.js
+│       │   ├── Post.js
+│       │   └── Comment.js
+│       ├── routes/              # API routes
+│       │   ├── auth.js
+│       │   ├── posts.js
+│       │   ├── admin.js
+│       │   └── comments.js
+│       ├── utils/               # Utility functions
+│       │   ├── generateToken.js
+│       │   ├── sendEmail.js
+│       │   └── slugify.js
+│       ├── config/              # Configuration files
+│       │   └── database.js      # MongoDB connection
+│       ├── package.json
+│       ├── server.js            # Server entry point
+│       └── seed.js              # Database seeding
+├── Hard_frontend_master/
+│   └── Hard-frontend-master/
+│       ├── src/
+│       │   ├── components/      # Reusable UI components
+│       │   │   ├── Auth/        # Authentication components
+│       │   │   ├── Blog/        # Blog-related components
+│       │   │   └── Layout/      # Layout components
+│       │   ├── pages/           # Page components
+│       │   │   ├── Home.tsx
+│       │   │   ├── AdminDashboard.tsx
+│       │   │   ├── Profile.tsx
+│       │   │   └── WritePost.tsx
+│       │   ├── contexts/        # React contexts
+│       │   │   └── AuthContext.tsx
+│       │   ├── data/            # Mock data and types
+│       │   │   └── mockData.ts
+│       │   ├── App.tsx          # Main App component
+│       │   └── main.tsx         # App entry point
+│       ├── public/              # Static assets
+│       │   └── images/          # Image assets
+│       ├── package.json
+│       ├── vite.config.ts       # Vite configuration
+│       ├── tailwind.config.js   # Tailwind CSS configuration
+│       └── tsconfig.json        # TypeScript configuration
 ├── .gitignore
-├── package.json
-├── server.js               # Server entry point
-└── README.md
+└── README.md                    # This file
 ```
 
 ## 🔗 API Endpoints
@@ -250,8 +356,6 @@ backend/
 | DELETE | `/users/:id` | Delete user | Admin only |
 | GET | `/posts` | Get all posts (including drafts) | Admin only |
 | GET | `/stats` | Get platform statistics | Admin only |
-
-
 
 ## 🔐 Authentication Flow
 
@@ -351,22 +455,24 @@ const apiLimiter = {
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
 }
-
-### Development Logging
-```bash
-# View logs in development
-npm run dev
-# Logs will show in console with Winston logger
 ```
 
-### Production Logging
-- Use PM2 for process management
-- Configure log rotation
-- Set up error tracking (Sentry recommended)
+### Comment Model
+```javascript
+{
+  content: { type: String, required: true },
+  author: { type: ObjectId, ref: 'User', required: true },
+  post: { type: ObjectId, ref: 'Post', required: true },
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now }
+}
+```
 
 ## 🚀 Deployment
 
-### Using PM2 (Recommended)
+### Backend Deployment
+
+#### Using PM2 (Recommended)
 ```bash
 # Install PM2 globally
 npm install -g pm2
@@ -381,7 +487,7 @@ pm2 logs rbac-blog-api
 pm2 restart rbac-blog-api
 ```
 
-### Docker Deployment
+#### Docker Deployment
 ```dockerfile
 FROM node:18-alpine
 WORKDIR /app
@@ -392,17 +498,18 @@ EXPOSE 5000
 CMD ["npm", "start"]
 ```
 
-### Environment-Specific Configurations
+### Frontend Deployment
 
-#### Production Environment Variables
-```env
-NODE_ENV=production
-PORT=5000
-MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/rbac-blog
-JWT_SECRET=your-production-jwt-secret
-FRONTEND_URL=https://yourdomain.com
-# ... other production values
+#### Build for Production
+```bash
+npm run build
 ```
+
+#### Deploy to Vercel/Netlify
+- Connect your GitHub repository
+- Set build command: `npm run build`
+- Set publish directory: `dist`
+- Add environment variables
 
 ## 🔍 Troubleshooting
 
@@ -429,11 +536,25 @@ sudo systemctl status mongod
 # Ensure Google+ API is enabled
 ```
 
-**File Upload Issues**
+**CORS Issues**
 ```bash
-# Check Cloudinary credentials
-# Verify file size limits
-# Check network connectivity
+# Check frontend URL in backend .env
+# Verify CORS configuration in backend
+# Ensure proper API URL in frontend .env
+```
+
+## 🧪 Testing
+
+### Backend Testing
+```bash
+cd Hard_Backend_master/Hard-Backend-master
+npm test
+```
+
+### Frontend Testing
+```bash
+cd Hard_frontend_master/Hard-frontend-master
+npm test
 ```
 
 ## 📝 API Documentation
@@ -445,13 +566,31 @@ For detailed API documentation with request/response examples, visit:
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Make your changes
 4. Add tests for new functionality
 5. Ensure all tests pass
-6. Submit a pull request
+6. Commit your changes (`git commit -m 'Add some amazing feature'`)
+7. Push to the branch (`git push origin feature/amazing-feature`)
+8. Open a Pull Request
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
+## 👥 Authors
+
+- **Your Name** - *Initial work* - [YourGitHub](https://github.com/yourusername)
+
+## 🙏 Acknowledgments
+
+- Inspired by Medium's clean design
+- Built with modern React and Node.js best practices
+- Security patterns from OWASP guidelines
+- UI/UX patterns from leading design systems
+
+## 📧 Support
+
+If you have any questions or need help, please open an issue on GitHub or contact:
+- Email: your-email@example.com
+- GitHub: [@yourusername](https://github.com/yourusername)
